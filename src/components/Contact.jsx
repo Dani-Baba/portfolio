@@ -1,8 +1,7 @@
-import { useState, useRef } from 'react'; // Hooks direct import
+import { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
 
-function Contact() {
-  // EmailJS Configuration Details
+function Contact({ darkMode }) {
   const SERVICE_ID = "service_8n3gfk6";     
   const TEMPLATE_ID = "template_mqkc23q";   
   const PUBLIC_KEY = "MlFQucTwfRlyOU9WP";    
@@ -18,7 +17,7 @@ function Contact() {
       .then((result) => {
         console.log('Email successfully sent!', result.text);
         setStatus({ success: true, error: false, loading: false });
-        e.target.reset(); // Message send hone ke baad inputs clear ho jayenge
+        e.target.reset(); 
       }, (error) => {
         console.error('Email sending failed...', error.text);
         setStatus({ success: false, error: true, loading: false });
@@ -32,8 +31,7 @@ function Contact() {
 
       {/* Section Header */}
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white inline-block relative group">
-          {/* FIXED: "Get In Touch" gradient text transparency fix via inline style */}
+        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight inline-block relative group">
           <span 
             style={{
               backgroundImage: "linear-gradient(to right, #22d3ee, #3b82f6)",
@@ -49,17 +47,19 @@ function Contact() {
           </span>
           <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-500 group-hover:w-full"></span>
         </h2>
-        <p className="text-slate-400 text-sm md:text-base font-semibold font-sans mt-3 tracking-wide">
+        <p className={`text-sm md:text-base font-semibold font-sans mt-3 tracking-wide ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
           Have a project in mind or want to collaborate? Drop a message!
         </p>
       </div>
 
       {/* Contact Form Card */}
-      <div className="w-full bg-slate-950/90 border border-slate-800/60 rounded-2xl md:rounded-3xl backdrop-blur-2xl p-6 md:p-8 shadow-[0_20px_40px_rgba(0,0,0,0.5)] relative">
+      <div className={`w-full border rounded-2xl md:rounded-3xl p-6 md:p-8 shadow-2xl relative ${
+        darkMode ? 'bg-slate-950/90 border-slate-800/60 shadow-black/50' : 'bg-white border-slate-200/80 shadow-slate-200'
+      }`}>
         <form ref={formRef} onSubmit={sendEmail} className="space-y-6">
           {/* Name Field */}
           <div>
-            <label className="block text-xs font-mono font-bold tracking-widest text-slate-400 uppercase mb-2">
+            <label className={`block text-xs font-mono font-bold tracking-widest uppercase mb-2 ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
               Your Name
             </label>
             <input
@@ -67,13 +67,15 @@ function Contact() {
               name="from_name" 
               required
               placeholder="Enter Your Name"
-              className="w-full bg-slate-900/60 border border-slate-800 focus:border-cyan-500/50 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none transition-colors font-sans text-sm md:text-base"
+              className={`w-full border focus:border-cyan-500/50 rounded-xl px-4 py-3 focus:outline-none transition-colors font-sans text-sm md:text-base ${
+                darkMode ? 'bg-slate-900/60 border-slate-800 text-slate-200 placeholder-slate-600' : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400'
+              }`}
             />
           </div>
 
           {/* Email Field */}
           <div>
-            <label className="block text-xs font-mono font-bold tracking-widest text-slate-400 uppercase mb-2">
+            <label className={`block text-xs font-mono font-bold tracking-widest uppercase mb-2 ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
               Email Address
             </label>
             <input
@@ -81,13 +83,15 @@ function Contact() {
               name="reply_to" 
               required
               placeholder="abc@example.com"
-              className="w-full bg-slate-900/60 border border-slate-800 focus:border-cyan-500/50 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none transition-colors font-sans text-sm md:text-base"
+              className={`w-full border focus:border-cyan-500/50 rounded-xl px-4 py-3 focus:outline-none transition-colors font-sans text-sm md:text-base ${
+                darkMode ? 'bg-slate-900/60 border-slate-800 text-slate-200 placeholder-slate-600' : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400'
+              }`}
             />
           </div>
 
           {/* Message Field */}
           <div>
-            <label className="block text-xs font-mono font-bold tracking-widest text-slate-400 uppercase mb-2">
+            <label className={`block text-xs font-mono font-bold tracking-widest uppercase mb-2 ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
               Message
             </label>
             <textarea
@@ -95,12 +99,13 @@ function Contact() {
               required
               rows="5"
               placeholder="Tell me about your project specs..."
-              className="w-full bg-slate-900/60 border border-slate-800 focus:border-cyan-500/50 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none transition-colors font-sans text-sm md:text-base resize-none"
+              className={`w-full border focus:border-cyan-500/50 rounded-xl px-4 py-3 focus:outline-none transition-colors font-sans text-sm md:text-base resize-none ${
+                darkMode ? 'bg-slate-900/60 border-slate-800 text-slate-200 placeholder-slate-600' : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400'
+              }`}
             ></textarea>
           </div>
 
           {/* Submit Button */}
-          {/* FIXED: Submit button gradient fix via inline style */}
           <button
             type="submit"
             disabled={status.loading}
