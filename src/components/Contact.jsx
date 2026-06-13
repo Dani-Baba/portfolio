@@ -1,11 +1,11 @@
-import { useState, useRef } from 'react'; // 👈 React ka word hata kar hooks ko direct import kar liya
+import { useState, useRef } from 'react'; // Hooks direct import
 import emailjs from '@emailjs/browser';
 
 function Contact() {
-  // 🔥 Aapki Real EmailJS Configuration Details integrated hain
+  // EmailJS Configuration Details
   const SERVICE_ID = "service_8n3gfk6";     
   const TEMPLATE_ID = "template_mqkc23q";   
-  const PUBLIC_KEY = "MlFQucTwfRlyOU9WP";     
+  const PUBLIC_KEY = "MlFQucTwfRlyOU9WP";    
 
   const formRef = useRef();
   const [status, setStatus] = useState({ success: false, error: false, loading: false });
@@ -18,7 +18,7 @@ function Contact() {
       .then((result) => {
         console.log('Email successfully sent!', result.text);
         setStatus({ success: true, error: false, loading: false });
-        e.target.reset(); // Message send hone ke baad inputs khud clear ho jayenge
+        e.target.reset(); // Message send hone ke baad inputs clear ho jayenge
       }, (error) => {
         console.error('Email sending failed...', error.text);
         setStatus({ success: false, error: true, loading: false });
@@ -33,7 +33,18 @@ function Contact() {
       {/* Section Header */}
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white inline-block relative group">
-          <span className="text-transparent bg-clip-text bg-linear-to-r from-cyan-400 to-blue-500 font-sans">
+          {/* FIXED: "Get In Touch" gradient text transparency fix via inline style */}
+          <span 
+            style={{
+              backgroundImage: "linear-gradient(to right, #22d3ee, #3b82f6)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+              color: "transparent",
+              display: "inline-block"
+            }}
+            className="font-sans"
+          >
             Get In Touch
           </span>
           <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-500 group-hover:w-full"></span>
@@ -56,7 +67,7 @@ function Contact() {
               name="from_name" 
               required
               placeholder="Enter Your Name"
-              className="w-full bg-slate-900/60 border border-slate-800 focus:border-cyan-500/50 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-hidden transition-colors font-sans text-sm md:text-base"
+              className="w-full bg-slate-900/60 border border-slate-800 focus:border-cyan-500/50 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none transition-colors font-sans text-sm md:text-base"
             />
           </div>
 
@@ -70,7 +81,7 @@ function Contact() {
               name="reply_to" 
               required
               placeholder="abc@example.com"
-              className="w-full bg-slate-900/60 border border-slate-800 focus:border-cyan-500/50 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-hidden transition-colors font-sans text-sm md:text-base"
+              className="w-full bg-slate-900/60 border border-slate-800 focus:border-cyan-500/50 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none transition-colors font-sans text-sm md:text-base"
             />
           </div>
 
@@ -84,15 +95,19 @@ function Contact() {
               required
               rows="5"
               placeholder="Tell me about your project specs..."
-              className="w-full bg-slate-900/60 border border-slate-800 focus:border-cyan-500/50 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-hidden transition-colors font-sans text-sm md:text-base resize-none"
+              className="w-full bg-slate-900/60 border border-slate-800 focus:border-cyan-500/50 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none transition-colors font-sans text-sm md:text-base resize-none"
             ></textarea>
           </div>
 
           {/* Submit Button */}
+          {/* FIXED: Submit button gradient fix via inline style */}
           <button
             type="submit"
             disabled={status.loading}
-            className="w-full bg-linear-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-mono font-bold text-sm tracking-widest py-3.5 px-6 rounded-xl transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            style={{
+              backgroundImage: "linear-gradient(to right, #06b6d4, #2563eb)"
+            }}
+            className="w-full text-slate-950 font-mono font-bold text-sm tracking-widest py-3.5 px-6 rounded-xl transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             {status.loading ? "LAUNCHING MSG..." : "SEND MESSAGE →"}
           </button>

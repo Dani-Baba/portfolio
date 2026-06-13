@@ -88,7 +88,13 @@ function Navbar() {
               className="text-sm font-mono font-semibold tracking-widest text-slate-400 hover:text-white transition-colors duration-300 relative py-1.5 group"
             >
               {link.name}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-linear-to-r from-cyan-400 to-blue-500 transition-all duration-300 group-hover:w-full"></span>
+              {/* FIXED: Hover line gradient fix via inline style */}
+              <span 
+                style={{
+                  backgroundImage: "linear-gradient(to right, #22d3ee, #3b82f6)"
+                }}
+                className="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full"
+              ></span>
             </a>
           ))}
 
@@ -105,7 +111,7 @@ function Navbar() {
         {/* 📱 Mobile Responsive Hamburger Trigger */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="flex md:hidden flex-col justify-center items-center w-9 h-9 space-y-1.5 z-50 focus:outline-hidden cursor-pointer"
+          className="flex md:hidden flex-col justify-center items-center w-9 h-9 space-y-1.5 z-50 focus:outline-none cursor-pointer"
           aria-label="Toggle Menu"
         >
           <span className={`block h-0.5 w-6 bg-slate-200 rounded-sm transition-all duration-300 transform origin-center ${
@@ -139,11 +145,14 @@ function Navbar() {
             </a>
           ))}
 
-          {/* 🔥 Premium CV Download Button (Mobile UI Customization) */}
+          {/* 🔥 FIXED: Mobile Resume Button background gradient fix via inline style */}
           <a
             href="/cv.pdf"
             download="Muhammad_Danish_CV.pdf"
-            className="text-center font-mono font-bold tracking-widest text-slate-950 bg-linear-to-r from-cyan-400 to-blue-500 py-3 rounded-xl shadow-lg mt-4 text-sm"
+            style={{
+              backgroundImage: "linear-gradient(to right, #22d3ee, #3b82f6)"
+            }}
+            className="text-center font-mono font-bold tracking-widest text-slate-950 py-3 rounded-xl shadow-lg mt-4 text-sm"
           >
             DOWNLOAD RESUME ↓
           </a>
