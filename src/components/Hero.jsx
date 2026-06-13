@@ -42,7 +42,7 @@ function Hero() {
       {/* Right Side: Animated Image Card */}
       <div className="flex-1 flex justify-center order-1 md:order-2">
         <div className="relative group cursor-pointer">
-          {/* Outer Rotating Glow Bound (Hover par chamke ga) */}
+          {/* Outer Rotating Glow Bound */}
           <div className="absolute -inset-1 bg-linear-to-r from-cyan-500 to-blue-600 rounded-2xl blur-md opacity-40 group-hover:opacity-100 transition duration-500 group-hover:duration-200"></div>
           
           {/* Main Image Container */}
@@ -50,9 +50,8 @@ function Hero() {
             <img 
               src={profileImg} 
               alt="Muhammad Danish" 
-              className="w-full h-full object-cover grayscale-20% group-hover:grayscale-0 transition-all duration-500"
+              className="w-full h-full object-cover grayscale-20 group-hover:grayscale-0 transition-all duration-500"
               onError={(e) => {
-                // Agar image na miley to ye backup avatar show karega
                 e.target.src = "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&h=400&q=80";
               }}
             />
