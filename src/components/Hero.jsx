@@ -14,7 +14,17 @@ function Hero() {
         
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
           Hi, I am <br />
-          <span className="text-transparent bg-clip-text bg-linear-to-r from-cyan-400 via-blue-500 to-indigo-500">
+          {/* Native Inline CSS Gradient - Firefox aur har browser ke liye Bulletproof */}
+          <span 
+            style={{
+              backgroundImage: "linear-gradient(to right, #22d3ee, #3b82f6, #6366f1)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+              color: "transparent",
+              display: "inline-block"
+            }}
+          >
             Muhammad Danish
           </span>
         </h1>
@@ -26,7 +36,10 @@ function Hero() {
         <div className="flex flex-wrap gap-4 justify-center md:justify-start">
           <a 
             href="#projects" 
-            className="px-6 py-3 bg-linear-to-r from-cyan-500 to-blue-600 text-white font-semibold rounded-xl shadow-lg shadow-cyan-500/20 hover:opacity-90 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+            style={{
+              backgroundImage: "linear-gradient(to right, #06b6d4, #2563eb)"
+            }}
+            className="px-6 py-3 text-white font-semibold rounded-xl shadow-lg shadow-cyan-500/20 hover:opacity-90 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
           >
             View My Work
           </a>
@@ -43,7 +56,12 @@ function Hero() {
       <div className="flex-1 flex justify-center order-1 md:order-2">
         <div className="relative group cursor-pointer">
           {/* Outer Rotating Glow Bound */}
-          <div className="absolute -inset-1 bg-linear-to-r from-cyan-500 to-blue-600 rounded-2xl blur-md opacity-40 group-hover:opacity-100 transition duration-500 group-hover:duration-200"></div>
+          <div 
+            style={{
+              backgroundImage: "linear-gradient(to right, #06b6d4, #2563eb)"
+            }}
+            className="absolute -inset-1 rounded-2xl blur-md opacity-40 group-hover:opacity-100 transition duration-500 group-hover:duration-200"
+          ></div>
           
           {/* Main Image Container */}
           <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border border-slate-700 bg-slate-900 transform transition-all duration-500 group-hover:scale-[1.03] group-hover:rotate-2 shadow-2xl">
